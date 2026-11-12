@@ -1,9 +1,11 @@
 import { Route, Routes } from 'react-router-dom'
 import { AppLayout } from './layouts/AppLayout'
-import { LoginPage } from './pages/LoginPage'
 import { DashboardPage } from './pages/DashboardPage'
+import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { RequireAuth } from './routes/guards'
+import { VehicleDetailPage } from './pages/vehicles/VehicleDetailPage'
+import { VehiclesPage } from './pages/vehicles/VehiclesPage'
+import { RequireAuth, RequireRole } from './routes/guards'
 
 export default function App() {
   return (
@@ -12,6 +14,13 @@ export default function App() {
       <Route element={<RequireAuth />}>
         <Route element={<AppLayout />}>
           <Route index element={<DashboardPage />} />
+          <Route path="vehicles" element={<VehiclesPage />} />
+          <Route path="vehicles/:id" element={<VehicleDetailPage />} />
+
+          <Route path="admin" element={<RequireRole roles={['admin']} />}>
+            <Route path="vehicles" element={<VehiclesPage mode="manage" />} />
+          </Route>
+
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Route>
