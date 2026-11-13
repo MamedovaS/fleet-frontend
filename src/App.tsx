@@ -1,6 +1,8 @@
 import { Route, Routes } from 'react-router-dom'
 import { AppLayout } from './layouts/AppLayout'
 import { DashboardPage } from './pages/DashboardPage'
+import { DriverDetailPage } from './pages/drivers/DriverDetailPage'
+import { DriversPage } from './pages/drivers/DriversPage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { VehicleDetailPage } from './pages/vehicles/VehicleDetailPage'
@@ -16,9 +18,12 @@ export default function App() {
           <Route index element={<DashboardPage />} />
           <Route path="vehicles" element={<VehiclesPage />} />
           <Route path="vehicles/:id" element={<VehicleDetailPage />} />
+          <Route path="drivers" element={<DriversPage />} />
+          <Route path="drivers/:id" element={<DriverDetailPage />} />
 
           <Route path="admin" element={<RequireRole roles={['admin']} />}>
             <Route path="vehicles" element={<VehiclesPage mode="manage" />} />
+            <Route path="drivers" element={<DriversPage mode="manage" />} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />
