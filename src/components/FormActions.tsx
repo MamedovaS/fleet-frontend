@@ -5,15 +5,22 @@ interface FormActionsProps {
   submitting: boolean
   error?: string | null
   submitLabel?: string
+  errorTitle?: string
   onCancel: () => void
 }
 
 /** Error banner + Cancel/Save buttons shown at the bottom of every entity form. */
-export function FormActions({ submitting, error, submitLabel = 'Зберегти', onCancel }: FormActionsProps) {
+export function FormActions({
+  submitting,
+  error,
+  submitLabel = 'Зберегти',
+  errorTitle = 'Не вдалося зберегти',
+  onCancel,
+}: FormActionsProps) {
   return (
     <>
       {error && (
-        <Alert tone="danger" title="Не вдалося зберегти">
+        <Alert tone="danger" title={errorTitle}>
           {error}
         </Alert>
       )}
