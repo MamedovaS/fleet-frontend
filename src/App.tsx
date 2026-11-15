@@ -3,6 +3,7 @@ import { AppLayout } from './layouts/AppLayout'
 import { DashboardPage } from './pages/DashboardPage'
 import { DriverDetailPage } from './pages/drivers/DriverDetailPage'
 import { DriversPage } from './pages/drivers/DriversPage'
+import { ExpensesPage } from './pages/expenses/ExpensesPage'
 import { LoginPage } from './pages/LoginPage'
 import { MaintenancePage } from './pages/maintenance/MaintenancePage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="drivers/:id" element={<DriverDetailPage />} />
           <Route path="trips" element={<TripsPage />} />
           <Route path="maintenance" element={<MaintenancePage />} />
+          <Route path="expenses" element={<ExpensesPage />} />
 
           <Route path="admin" element={<RequireRole roles={['admin']} />}>
             <Route path="vehicles" element={<VehiclesPage mode="manage" />} />
