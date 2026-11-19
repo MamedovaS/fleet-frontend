@@ -1,32 +1,109 @@
-# React + TypeScript + Vite
+# Автопарк — фронтенд системи управління автопарком
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Клієнтська частина курсового проєкту «Система управління автопарком». Односторінковий веб-застосунок (SPA)
+для обліку автомобілів, водіїв, рейсів, технічного обслуговування, витрат і страхових полісів, з
+підсистемою сповіщень, аналітичними звітами та адмін-панеллю.
 
-Currently, two official plugins are available:
+Застосунок працює з REST API бекенду (FastAPI, окремий репозиторій `fleet-backend`) згідно з контрактом
+`API_CONTRACT.md`.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Можливості
 
-## React Compiler
+**Клієнтська частина (диспетчер і адміністратор)**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Панель керування** — KPI-картки, діаграма автомобілів за статусами, найближчі ТО, посилання на сповіщення.
+- **Автомобілі** — пошук і фільтр за статусом; картка автомобіля з історією (рейси, ТО, витрати, страхування).
+- **Водії** — список і картка водія; підсвічування прострочених / тих, що спливають, посвідчень і медоглядів.
+- **Рейси** — фільтри (статус, авто, водій, період), створення рейсу (помилки валідації бекенду `409`
+  показуються у формі), дії «Розпочати», «Завершити» (з введенням кінцевого пробігу), «Скасувати».
+- **Техобслуговування** — планування, старт робіт, завершення з фактичною вартістю.
+- **Витрати** — фільтри за категорією, авто та періодом; для пального — літри та одометр.
+- **Сповіщення** — непрочитані / усі, позначення прочитаними, «Перевірити зараз»; дзвіночок у шапці з
+  лічильником (оновлення кожні 60 с).
+- **Звіти** — «Завантаженість автомобілів», «Витрати на утримання», «Аналітика використання» з графіками,
+  вибором періоду (типово — останні 30 днів) та експортом у CSV.
 
-## Expanding the Oxlint configuration
+**Адмін-частина (`/admin/*`, лише роль `admin`)**
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- CRUD автомобілів, водіїв, страхових полісів і користувачів (модальні форми, підтвердження видалення).
+- Налаштування системи: інтервал ТО за пробігом, терміни нагадувань.
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+Диспетчер бачить автомобілі та водіїв у режимі лише для читання; розділ «Адміністрування» для нього прихований,
+а маршрути `/admin/*` захищені guard-ом.
+
+## Технології
+
+- React 19 + TypeScript, Vite
+- React Router — маршрутизація, захищені маршрути за роллю
+- TanStack Query — кешування запитів, інвалідація після змін, polling сповіщень
+- axios — HTTP-клієнт з interceptor-ами (Bearer-токен, перенаправлення на `/login` при `401`)
+- Recharts — графіки
+- Власні стилі на CSS-змінних (без UI-фреймворків), oxlint — лінтер
+
+## Структура проєкту
+
+```
+src/
+├── api/            # HTTP-шар: axios-клієнт, фабрика CRUD-клієнтів, модуль на кожен ресурс
+│   ├── client.ts   #   інстанс axios, interceptor-и, розбір помилок API
+│   ├── resource.ts #   createResourceApi() — типізований CRUD для REST-ресурсу
+│   └── *.ts        #   vehicles, drivers, trips, maintenance, expenses, insurance, users, ...
+├── types/          # TS-типи, що відповідають контракту API (enum-и, моделі, payload-и, звіти)
+├── hooks/          # useCrud (generic list/item/mutations), useForm, useCrudModal, useReport, ...
+├── context/        # AuthProvider (токен + користувач у localStorage), ToastProvider
+├── routes/         # RequireAuth, RequireRole — guard-и маршрутів
+├── layouts/        # AppLayout, Sidebar (навігація з урахуванням ролі), Header (дзвіночок, користувач)
+├── components/     # перевикористовувані UI-компоненти: DataTable, Modal, FormField, StatusBadge,
+│                   # ConfirmDialog, DateRangePicker, Tabs, Card/KpiCard, ResourcePage (generic CRUD-сторінка)
+├── columns/        # спільні описи колонок таблиць (рейси, ТО, витрати, поліси)
+├── forms/          # форми сутностей (VehicleForm, DriverForm, TripForm, ...)
+├── pages/          # сторінки застосунку (у т.ч. pages/admin, pages/reports)
+├── utils/          # форматування дат/грн, українські підписи enum-ів, кольори графіків, localStorage
+└── styles/         # дизайн-токени (CSS-змінні), базові стилі, компоненти, layout
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Ключові архітектурні рішення:
+
+- **Generic CRUD**: `createResourceApi()` (API-шар) + `useResourceList` / `useResourceMutations` (хуки) +
+  `ResourcePage` (UI) — нова сторінка-довідник описується лише колонками та формою.
+- **Єдине джерело підписів**: усі enum → український текст і колір бейджа — в `utils/labels.ts`.
+- Кожна форма має чисті функції `toFormValues()` / `toPayload()` для перетворення моделі ↔ стан форми.
+
+## Запуск
+
+Потрібні Node.js 20+ та запущений бекенд.
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+```
+
+Інші команди:
+
+```bash
+npm run build      # перевірка типів (tsc) + production-збірка в dist/
+npm run preview    # перегляд production-збірки
+npm run lint       # oxlint
+```
+
+### Змінні середовища
+
+| Змінна         | Типове значення                | Опис                |
+| -------------- | ------------------------------ | ------------------- |
+| `VITE_API_URL` | `http://localhost:8000/api/v1` | Базова адреса API   |
+
+Щоб змінити, створіть файл `.env.local` (приклад — `.env.example`):
+
+```
+VITE_API_URL=http://localhost:8000/api/v1
+```
+
+> **Важливо:** бекенд (`fleet-backend`) має бути запущений на `http://localhost:8000` (або за адресою з
+> `VITE_API_URL`), інакше сторінки показуватимуть помилку «Сервер недоступний».
+
+## Облікові записи за замовчуванням
+
+| Роль          | Логін        | Пароль          |
+| ------------- | ------------ | --------------- |
+| Адміністратор | `admin`      | `admin123`      |
+| Диспетчер     | `dispatcher` | `dispatcher123` |
