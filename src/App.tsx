@@ -1,5 +1,8 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './layouts/AppLayout'
+import { InsurancePage } from './pages/admin/InsurancePage'
+import { SettingsPage } from './pages/admin/SettingsPage'
+import { UsersPage } from './pages/admin/UsersPage'
 import { DashboardPage } from './pages/DashboardPage'
 import { DriverDetailPage } from './pages/drivers/DriverDetailPage'
 import { DriversPage } from './pages/drivers/DriversPage'
@@ -33,7 +36,11 @@ export default function App() {
 
           <Route path="admin" element={<RequireRole roles={['admin']} />}>
             <Route path="vehicles" element={<VehiclesPage mode="manage" />} />
+            <Route index element={<Navigate to="vehicles" replace />} />
             <Route path="drivers" element={<DriversPage mode="manage" />} />
+            <Route path="insurance" element={<InsurancePage />} />
+            <Route path="users" element={<UsersPage />} />
+            <Route path="settings" element={<SettingsPage />} />
           </Route>
 
           <Route path="*" element={<NotFoundPage />} />
