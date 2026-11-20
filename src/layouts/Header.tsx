@@ -19,8 +19,9 @@ export function Header() {
   const navigate = useNavigate()
 
   const handleLogout = () => {
-    logout()
+    // Navigate first so the route guard does not append `?next=` for the page being left.
     navigate('/login', { replace: true })
+    logout()
   }
 
   return (
