@@ -63,7 +63,9 @@ export function formatPercent(value: number | null | undefined): string {
   return value == null ? EMPTY : `${numberFormatter.format(value)}%`
 }
 
-export function formatVehicle(vehicle: { make: string; model: string; license_plate: string } | null | undefined): string {
+export function formatVehicle(
+  vehicle: { make: string; model: string; license_plate: string } | null | undefined,
+): string {
   return vehicle ? `${vehicle.make} ${vehicle.model} (${vehicle.license_plate})` : EMPTY
 }
 

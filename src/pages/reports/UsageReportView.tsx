@@ -37,7 +37,10 @@ function DailyLineChart({
           <CartesianGrid stroke={CHART_GRID_COLOR} vertical={false} />
           <XAxis dataKey="date" {...axisProps} tickFormatter={shortDate} minTickGap={16} />
           <YAxis {...axisProps} allowDecimals={dataKey === 'distance_km'} />
-          <Tooltip labelFormatter={(value) => formatDate(String(value))} formatter={(value) => [format(Number(value)), label]} />
+          <Tooltip
+            labelFormatter={(value) => formatDate(String(value))}
+            formatter={(value) => [format(Number(value)), label]}
+          />
           <Line
             type="monotone"
             dataKey={dataKey}
@@ -63,7 +66,10 @@ export function UsageReportView({ range }: { range: DateRange }) {
             <KpiCard label="Усього рейсів" value={formatNumber(report.summary.total_trips)} />
             <KpiCard label="Сумарний пробіг" value={formatKm(report.summary.total_distance_km)} />
             <KpiCard label="Середня відстань рейсу" value={formatKm(report.summary.avg_trip_distance_km)} />
-            <KpiCard label="Середня тривалість рейсу" value={`${formatNumber(report.summary.avg_trip_duration_hours)} год`} />
+            <KpiCard
+              label="Середня тривалість рейсу"
+              value={`${formatNumber(report.summary.avg_trip_duration_hours)} год`}
+            />
           </div>
 
           <div className="grid-2">
@@ -85,7 +91,12 @@ export function UsageReportView({ range }: { range: DateRange }) {
               />
             </Card>
             <Card title="Популярні маршрути" flush>
-              <DataTable columns={routeColumns} rows={report.top_routes} getRowKey={(r) => r.route} emptyText="Немає даних" />
+              <DataTable
+                columns={routeColumns}
+                rows={report.top_routes}
+                getRowKey={(r) => r.route}
+                emptyText="Немає даних"
+              />
             </Card>
           </div>
         </div>

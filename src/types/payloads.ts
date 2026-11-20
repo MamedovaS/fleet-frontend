@@ -1,20 +1,5 @@
-import type {
-  Driver,
-  Expense,
-  InsurancePolicy,
-  ISODate,
-  ISODateTime,
-  MaintenanceRecord,
-  User,
-  Vehicle,
-} from './models'
-import type {
-  DriverStatus,
-  ExpenseCategory,
-  MaintenanceStatus,
-  TripStatus,
-  VehicleStatus,
-} from './enums'
+import type { Driver, Expense, InsurancePolicy, ISODate, ISODateTime, MaintenanceRecord, User, Vehicle } from './models'
+import type { DriverStatus, ExpenseCategory, MaintenanceStatus, TripStatus, VehicleStatus } from './enums'
 
 /* ---------- Request / response bodies ---------- */
 
@@ -53,10 +38,7 @@ export interface TripComplete {
   return_at?: ISODateTime
 }
 
-export type MaintenanceCreate = Omit<
-  MaintenanceRecord,
-  'id' | 'vehicle' | 'status' | 'completed_date'
-> & {
+export type MaintenanceCreate = Omit<MaintenanceRecord, 'id' | 'vehicle' | 'status' | 'completed_date'> & {
   status?: MaintenanceStatus
   completed_date?: ISODate | null
 }

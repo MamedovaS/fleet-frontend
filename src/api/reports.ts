@@ -1,10 +1,4 @@
-import type {
-  CostsReport,
-  DateRange,
-  ReportKind,
-  UsageAnalyticsReport,
-  UtilizationReport,
-} from '../types'
+import type { CostsReport, DateRange, ReportKind, UsageAnalyticsReport, UtilizationReport } from '../types'
 import { apiClient } from './client'
 
 async function fetchReport<T>(kind: ReportKind, range: DateRange): Promise<T> {

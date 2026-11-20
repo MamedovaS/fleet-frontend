@@ -54,9 +54,7 @@ export function useAction<TVariables, TResult = unknown>(
     mutationFn: fn,
     onSuccess: async () => {
       await Promise.all(
-        [...invalidate, queryKeys.dashboard].map((root) =>
-          queryClient.invalidateQueries({ queryKey: [root] }),
-        ),
+        [...invalidate, queryKeys.dashboard].map((root) => queryClient.invalidateQueries({ queryKey: [root] })),
       )
       if (successMessage) toast.success(successMessage)
     },

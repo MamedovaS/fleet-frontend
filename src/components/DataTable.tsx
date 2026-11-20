@@ -49,9 +49,7 @@ export function DataTable<T>({
         </thead>
         <tbody>
           {rows.map((row) => {
-            const classes = [onRowClick ? 'is-clickable' : '', rowClassName?.(row) ?? '']
-              .filter(Boolean)
-              .join(' ')
+            const classes = [onRowClick ? 'is-clickable' : '', rowClassName?.(row) ?? ''].filter(Boolean).join(' ')
             return (
               <tr
                 key={getRowKey(row)}

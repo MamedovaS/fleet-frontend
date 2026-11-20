@@ -28,7 +28,11 @@ export function TripsPage() {
   const rowActions = (trip: Trip) => (
     <>
       {trip.status === 'planned' && (
-        <Button size="sm" onClick={() => start.mutate(trip.id)} loading={start.isPending && start.variables === trip.id}>
+        <Button
+          size="sm"
+          onClick={() => start.mutate(trip.id)}
+          loading={start.isPending && start.variables === trip.id}
+        >
           Розпочати
         </Button>
       )}

@@ -25,9 +25,7 @@ export function LoginPage() {
       await login(username.trim(), password)
       navigate(next, { replace: true })
     } catch (err) {
-      setError(
-        getErrorStatus(err) === 401 ? 'Невірний логін або пароль' : getErrorMessage(err, 'Не вдалося увійти'),
-      )
+      setError(getErrorStatus(err) === 401 ? 'Невірний логін або пароль' : getErrorMessage(err, 'Не вдалося увійти'))
     } finally {
       setSubmitting(false)
     }

@@ -9,9 +9,7 @@ import { apiClient } from './client'
 import { createResourceApi } from './resource'
 
 export const maintenanceApi = {
-  ...createResourceApi<MaintenanceRecord, MaintenanceCreate, MaintenanceUpdate, MaintenanceFilters>(
-    '/maintenance',
-  ),
+  ...createResourceApi<MaintenanceRecord, MaintenanceCreate, MaintenanceUpdate, MaintenanceFilters>('/maintenance'),
 
   async start(id: number): Promise<MaintenanceRecord> {
     const { data } = await apiClient.post<MaintenanceRecord>(`/maintenance/${id}/start`)

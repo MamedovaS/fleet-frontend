@@ -11,7 +11,10 @@
   font-size: var(--font-size-md);
   font-weight: 500;
   cursor: pointer;
-  transition: background var(--transition), border-color var(--transition), color var(--transition);
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition);
   white-space: nowrap;
 }
 
@@ -132,12 +135,30 @@
   white-space: nowrap;
 }
 
-.badge--success { background: var(--color-success-soft); color: var(--color-success); }
-.badge--info { background: var(--color-info-soft); color: var(--color-info); }
-.badge--warning { background: var(--color-warning-soft); color: var(--color-warning); }
-.badge--danger { background: var(--color-danger-soft); color: var(--color-danger); }
-.badge--neutral { background: var(--color-neutral-soft); color: var(--color-neutral); }
-.badge--primary { background: var(--color-primary-soft); color: var(--color-primary); }
+.badge--success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+.badge--info {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+}
+.badge--warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+.badge--danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+.badge--neutral {
+  background: var(--color-neutral-soft);
+  color: var(--color-neutral);
+}
+.badge--primary {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
 
 /* ---------- Table ---------- */
 .table-wrap {
@@ -246,7 +267,9 @@
   border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
 }
 
 .textarea {
@@ -288,10 +311,26 @@
   font-size: var(--font-size-md);
 }
 
-.alert--danger { background: var(--color-danger-soft); color: var(--color-danger); border-color: #fecaca; }
-.alert--warning { background: var(--color-warning-soft); color: var(--color-warning); border-color: #fde68a; }
-.alert--info { background: var(--color-info-soft); color: var(--color-info); border-color: #bae6fd; }
-.alert--success { background: var(--color-success-soft); color: var(--color-success); border-color: #bbf7d0; }
+.alert--danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+  border-color: #fecaca;
+}
+.alert--warning {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+  border-color: #fde68a;
+}
+.alert--info {
+  background: var(--color-info-soft);
+  color: var(--color-info);
+  border-color: #bae6fd;
+}
+.alert--success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+  border-color: #bbf7d0;
+}
 
 .alert__title {
   font-weight: 600;
@@ -354,13 +393,23 @@
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes slide-up {
-  from { transform: translateY(12px); opacity: 0; }
-  to { transform: none; opacity: 1; }
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
 }
 
 /* ---------- Tabs ---------- */
@@ -436,7 +485,9 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 /* ---------- Definition list (detail pages) ---------- */
@@ -523,9 +574,15 @@
   border-bottom: none;
 }
 
-.notification--info { border-left-color: var(--color-info); }
-.notification--warning { border-left-color: var(--color-warning); }
-.notification--critical { border-left-color: var(--color-danger); }
+.notification--info {
+  border-left-color: var(--color-info);
+}
+.notification--warning {
+  border-left-color: var(--color-warning);
+}
+.notification--critical {
+  border-left-color: var(--color-danger);
+}
 
 .notification.is-read {
   border-left-color: transparent;
