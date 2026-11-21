@@ -1,9 +1,5 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './layouts/AppLayout'
-import { InsurancePage } from './pages/admin/InsurancePage'
-import { SettingsPage } from './pages/admin/SettingsPage'
-import { UsersPage } from './pages/admin/UsersPage'
-import { DashboardPage } from './pages/DashboardPage'
 import { DriverDetailPage } from './pages/drivers/DriverDetailPage'
 import { DriversPage } from './pages/drivers/DriversPage'
 import { ExpensesPage } from './pages/expenses/ExpensesPage'
@@ -11,11 +7,11 @@ import { LoginPage } from './pages/LoginPage'
 import { MaintenancePage } from './pages/maintenance/MaintenancePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { NotificationsPage } from './pages/NotificationsPage'
-import { ReportsPage } from './pages/reports/ReportsPage'
 import { TripsPage } from './pages/trips/TripsPage'
 import { VehicleDetailPage } from './pages/vehicles/VehicleDetailPage'
 import { VehiclesPage } from './pages/vehicles/VehiclesPage'
 import { RequireAuth, RequireRole } from './routes/guards'
+import { DashboardPage, InsurancePage, ReportsPage, SettingsPage, UsersPage } from './routes/lazyPages'
 
 export default function App() {
   return (
