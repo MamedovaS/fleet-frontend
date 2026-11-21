@@ -20,7 +20,7 @@ import { describeExpiry, getExpiryState } from '../../utils/expiry'
 import { formatDate } from '../../utils/format'
 import { driverStatusLabels, driverStatusTones } from '../../utils/labels'
 
-const columns = tripColumns()
+const columns = tripColumns({ withDriver: false })
 
 function DocumentWarnings({ driver }: { driver: Driver }) {
   const checks = [

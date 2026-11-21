@@ -1,6 +1,6 @@
 /**
  * Column definitions shared between list pages and the vehicle history tabs.
- * Factories accept options to hide the vehicle column where it is redundant.
+ * Factories accept options to hide the vehicle/driver column where it is redundant.
  */
 import { Link } from 'react-router-dom'
 import { Badge, StatusBadge, type Column } from '../components'
@@ -20,6 +20,7 @@ import {
 
 interface ColumnOptions {
   withVehicle?: boolean
+  withDriver?: boolean
 }
 
 function vehicleColumn<T extends { vehicle_id: number; vehicle: Parameters<typeof formatVehicle>[0] }>(): Column<T> {
@@ -34,7 +35,7 @@ function vehicleColumn<T extends { vehicle_id: number; vehicle: Parameters<typeo
   }
 }
 
-export function tripColumns({ withVehicle = true }: ColumnOptions = {}): Column<Trip>[] {
+export function tripColumns({ withVehicle = true, withDriver = true }: ColumnOptions = {}): Column<Trip>[] {
   const columns: Column<Trip>[] = [
     { key: 'id', header: '№', render: (t) => t.id },
     {
@@ -63,8 +64,8 @@ export function tripColumns({ withVehicle = true }: ColumnOptions = {}): Column<
     },
   ]
   if (withVehicle) columns.push(vehicleColumn<Trip>())
-  columns.push(
-    {
+  if (withDriver)
+    columns.push({
       key: 'driver',
       header: 'Водій',
       render: (t) => (
@@ -72,7 +73,8 @@ export function tripColumns({ withVehicle = true }: ColumnOptions = {}): Column<
           {t.driver?.full_name ?? `#${t.driver_id}`}
         </Link>
       ),
-    },
+    })
+  columns.push(
     { key: 'distance', header: 'Відстань', numeric: true, render: (t) => formatKm(t.distance_km) },
     {
       key: 'status',
