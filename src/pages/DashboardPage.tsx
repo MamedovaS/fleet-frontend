@@ -1,5 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
-import { Link, useNavigate } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { dashboardApi } from '../api/dashboard'
 import { Button, Card, DataTable, KpiCard, PageHeader, QueryBoundary, StatusBadge, type Column } from '../components'
@@ -76,11 +76,6 @@ export function DashboardPage() {
               <KpiCard label="Рейсів у дорозі" value={formatNumber(data.trips_in_progress)} />
               <KpiCard label="Рейсів цього місяця" value={formatNumber(data.trips_this_month)} />
               <KpiCard label="Витрати цього місяця" value={formatMoney(data.expenses_this_month)} />
-              <KpiCard
-                label="Непрочитані сповіщення"
-                value={formatNumber(data.unread_notifications)}
-                hint={<Link to="/notifications">Переглянути сповіщення →</Link>}
-              />
             </div>
 
             <div className="grid-2">

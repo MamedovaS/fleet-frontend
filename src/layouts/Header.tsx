@@ -7,8 +7,8 @@ import { userRoleLabels } from '../utils/labels'
 function NotificationBell() {
   const { data: count = 0 } = useUnreadCount()
   return (
-    <Link to="/notifications" className="bell" title="Сповіщення" aria-label={`Сповіщення: ${count} непрочитаних`}>
-      🔔
+    <Link to="/notifications" className="bell" aria-label={`Сповіщення: ${count} непрочитаних`}>
+      Сповіщення
       {count > 0 && <span className="bell__count">{count > 99 ? '99+' : count}</span>}
     </Link>
   )

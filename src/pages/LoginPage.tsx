@@ -35,11 +35,8 @@ export function LoginPage() {
     <div className="login-page">
       <div className="card login-card">
         <div className="login-card__brand">
-          <div className="sidebar__logo">🚚</div>
-          <div>
-            <h1 className="login-card__title">Автопарк</h1>
-            <p className="text-muted">Система управління автопарком</p>
-          </div>
+          <h1 className="login-card__title">Вхід до системи</h1>
+          <p className="text-muted">Облік автопарку підприємства</p>
         </div>
 
         <form className="form" onSubmit={handleSubmit}>
@@ -67,7 +64,11 @@ export function LoginPage() {
           </Button>
         </form>
 
-        <p className="login-card__hint">Демо-доступ: admin / admin123 · dispatcher / dispatcher123</p>
+        <p className="login-card__hint">
+          Демо-доступ: admin / admin123
+          <br />
+          або dispatcher / dispatcher123
+        </p>
       </div>
     </div>
   )

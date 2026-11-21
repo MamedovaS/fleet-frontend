@@ -3,7 +3,6 @@ import type { UserRole } from '../types'
 export interface NavItem {
   to: string
   label: string
-  icon: string
   /** Exact match for the active state (used for "/"). */
   end?: boolean
 }
@@ -19,30 +18,30 @@ export const navigation: NavSection[] = [
   {
     title: 'Огляд',
     items: [
-      { to: '/', label: 'Панель', icon: '📊', end: true },
-      { to: '/notifications', label: 'Сповіщення', icon: '🔔' },
-      { to: '/reports', label: 'Звіти', icon: '📈' },
+      { to: '/', label: 'Панель', end: true },
+      { to: '/notifications', label: 'Сповіщення' },
+      { to: '/reports', label: 'Звіти' },
     ],
   },
   {
     title: 'Автопарк',
     items: [
-      { to: '/vehicles', label: 'Автомобілі', icon: '🚗' },
-      { to: '/drivers', label: 'Водії', icon: '👤' },
-      { to: '/trips', label: 'Рейси', icon: '🛣️' },
-      { to: '/maintenance', label: 'Техобслуговування', icon: '🔧' },
-      { to: '/expenses', label: 'Витрати', icon: '💳' },
+      { to: '/vehicles', label: 'Автомобілі' },
+      { to: '/drivers', label: 'Водії' },
+      { to: '/trips', label: 'Рейси' },
+      { to: '/maintenance', label: 'Техобслуговування' },
+      { to: '/expenses', label: 'Витрати' },
     ],
   },
   {
     title: 'Адміністрування',
     roles: ['admin'],
     items: [
-      { to: '/admin/vehicles', label: 'Автомобілі', icon: '🚙' },
-      { to: '/admin/drivers', label: 'Водії', icon: '📇' },
-      { to: '/admin/insurance', label: 'Страхові поліси', icon: '🛡️' },
-      { to: '/admin/users', label: 'Користувачі', icon: '👥' },
-      { to: '/admin/settings', label: 'Налаштування', icon: '⚙️' },
+      { to: '/admin/vehicles', label: 'Автомобілі' },
+      { to: '/admin/drivers', label: 'Водії' },
+      { to: '/admin/insurance', label: 'Страхові поліси' },
+      { to: '/admin/users', label: 'Користувачі' },
+      { to: '/admin/settings', label: 'Налаштування' },
     ],
   },
 ]
