@@ -91,6 +91,6 @@ textarea {
 
 @media (max-width: 960px) {
   .grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
