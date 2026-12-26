@@ -497,3 +497,7 @@
 .chart-box--tall {
   height: 360px;
 }
+
+.details__value {
+  margin: 2px 0 0;
+}

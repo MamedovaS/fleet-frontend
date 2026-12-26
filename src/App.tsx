@@ -1,8 +1,13 @@
 import { Route, Routes } from 'react-router-dom'
 import { AppLayout } from './layouts/AppLayout'
+import { DashboardPage } from './pages/DashboardPage'
+import { DriverDetailPage } from './pages/drivers/DriverDetailPage'
+import { DriversPage } from './pages/drivers/DriversPage'
 import { LoginPage } from './pages/LoginPage'
 import { NotFoundPage } from './pages/NotFoundPage'
-import { RequireAuth } from './routes/guards'
+import { VehicleDetailPage } from './pages/vehicles/VehicleDetailPage'
+import { VehiclesPage } from './pages/vehicles/VehiclesPage'
+import { RequireAuth, RequireRole } from './routes/guards'
 
 export default function App() {
   return (
@@ -10,7 +15,17 @@ export default function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route element={<RequireAuth />}>
         <Route element={<AppLayout />}>
-          <Route index element={<div />} />
+          <Route index element={<DashboardPage />} />
+          <Route path="vehicles" element={<VehiclesPage />} />
+          <Route path="vehicles/:id" element={<VehicleDetailPage />} />
+          <Route path="drivers" element={<DriversPage />} />
+          <Route path="drivers/:id" element={<DriverDetailPage />} />
+
+          <Route path="admin" element={<RequireRole roles={['admin']} />}>
+            <Route path="vehicles" element={<VehiclesPage mode="manage" />} />
+            <Route path="drivers" element={<DriversPage mode="manage" />} />
+          </Route>
+
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Route>
