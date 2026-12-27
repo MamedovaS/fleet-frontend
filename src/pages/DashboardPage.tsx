@@ -48,8 +48,8 @@ function VehiclesByStatusChart({ data }: { data: Dashboard['vehicles_by_status']
           <CartesianGrid stroke={CHART_GRID_COLOR} vertical={false} />
           <XAxis dataKey="label" tick={{ fill: CHART_AXIS_COLOR, fontSize: 12 }} axisLine={false} tickLine={false} />
           <YAxis allowDecimals={false} tick={{ fill: CHART_AXIS_COLOR, fontSize: 12 }} axisLine={false} tickLine={false} />
-          <Tooltip cursor={{ fill: 'rgba(37, 99, 235, 0.06)' }} formatter={(value) => [value, 'Автомобілів']} />
-          <Bar dataKey="count" radius={[6, 6, 0, 0]} maxBarSize={56}>
+          <Tooltip cursor={{ fill: 'rgba(42, 120, 214, 0.06)' }} formatter={(value) => [value, 'Автомобілів']} />
+          <Bar dataKey="count" radius={[4, 4, 0, 0]} maxBarSize={56}>
             {rows.map((row) => (
               <Cell key={row.status} fill={vehicleStatusColors[row.status]} />
             ))}

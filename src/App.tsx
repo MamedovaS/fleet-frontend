@@ -8,6 +8,7 @@ import { LoginPage } from './pages/LoginPage'
 import { MaintenancePage } from './pages/maintenance/MaintenancePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { NotificationsPage } from './pages/NotificationsPage'
+import { ReportsPage } from './pages/reports/ReportsPage'
 import { TripsPage } from './pages/trips/TripsPage'
 import { VehicleDetailPage } from './pages/vehicles/VehicleDetailPage'
 import { VehiclesPage } from './pages/vehicles/VehiclesPage'
@@ -28,6 +29,7 @@ export default function App() {
           <Route path="maintenance" element={<MaintenancePage />} />
           <Route path="expenses" element={<ExpensesPage />} />
           <Route path="notifications" element={<NotificationsPage />} />
+          <Route path="reports" element={<ReportsPage />} />
 
           <Route path="admin" element={<RequireRole roles={['admin']} />}>
             <Route path="vehicles" element={<VehiclesPage mode="manage" />} />
