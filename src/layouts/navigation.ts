@@ -28,7 +28,7 @@ export const navigation: NavSection[] = [
     title: 'Автопарк',
     items: [
       { to: '/vehicles', label: 'Автомобілі', icon: '🚗' },
-      { to: '/drivers', label: 'Водії', icon: '🧑‍✈️' },
+      { to: '/drivers', label: 'Водії', icon: '👤' },
       { to: '/trips', label: 'Рейси', icon: '🛣️' },
       { to: '/maintenance', label: 'Техобслуговування', icon: '🔧' },
       { to: '/expenses', label: 'Витрати', icon: '💳' },
@@ -39,7 +39,7 @@ export const navigation: NavSection[] = [
     roles: ['admin'],
     items: [
       { to: '/admin/vehicles', label: 'Автомобілі', icon: '🚙' },
-      { to: '/admin/drivers', label: 'Водії', icon: '🪪' },
+      { to: '/admin/drivers', label: 'Водії', icon: '📇' },
       { to: '/admin/insurance', label: 'Страхові поліси', icon: '🛡️' },
       { to: '/admin/users', label: 'Користувачі', icon: '👥' },
       { to: '/admin/settings', label: 'Налаштування', icon: '⚙️' },

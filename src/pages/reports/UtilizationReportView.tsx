@@ -2,7 +2,7 @@ import { Bar, BarChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxi
 import { Card, DataTable, KpiCard, QueryBoundary, type Column } from '../../components'
 import { useReport } from '../../hooks/useReport'
 import type { DateRange, UtilizationItem } from '../../types'
-import { axisProps, CHART_GRID_COLOR, CHART_PRIMARY } from '../../utils/chartColors'
+import { axisProps, vehicleTick, CHART_GRID_COLOR, CHART_PRIMARY } from '../../utils/chartColors'
 import { formatKm, formatNumber, formatPercent } from '../../utils/format'
 
 const columns: Column<UtilizationItem>[] = [
@@ -35,7 +35,7 @@ export function UtilizationReportView({ range }: { range: DateRange }) {
               <ResponsiveContainer>
                 <BarChart data={report.items} margin={{ top: 8, right: 8, left: -8, bottom: 0 }}>
                   <CartesianGrid stroke={CHART_GRID_COLOR} vertical={false} />
-                  <XAxis dataKey="vehicle" {...axisProps} interval={0} angle={-15} textAnchor="end" height={60} />
+                  <XAxis dataKey="vehicle" {...axisProps} interval={0} tickFormatter={vehicleTick} />
                   <YAxis {...axisProps} unit="%" domain={[0, 'auto']} />
                   <Tooltip
                     cursor={{ fill: 'rgba(42, 120, 214, 0.06)' }}

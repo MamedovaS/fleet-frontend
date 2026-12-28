@@ -34,3 +34,9 @@ export const axisProps = {
   axisLine: false,
   tickLine: false,
 } as const
+
+/** "Make Model (PLATE)" → "PLATE" for compact category-axis ticks; the tooltip keeps the full name. */
+export function vehicleTick(label: string): string {
+  const match = /\(([^)]+)\)\s*$/.exec(label)
+  return match ? match[1] : label
+}

@@ -90,7 +90,7 @@ export function ResourcePage<T extends Identifiable, TCreate, TUpdate, TFilters>
         header: '',
         className: 'text-right nowrap',
         render: (item) => (
-          <div className="row" style={{ justifyContent: 'flex-end' }} onClick={(e) => e.stopPropagation()}>
+          <div className="row" style={{ justifyContent: 'flex-end', flexWrap: 'nowrap' }} onClick={(e) => e.stopPropagation()}>
             {rowActions?.(item)}
             {canEdit && (
               <Button

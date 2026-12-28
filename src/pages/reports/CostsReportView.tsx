@@ -14,7 +14,7 @@ import {
 import { Card, DataTable, KpiCard, QueryBoundary, type Column } from '../../components'
 import { useReport } from '../../hooks/useReport'
 import { EXPENSE_CATEGORIES, type CostItem, type DateRange } from '../../types'
-import { axisProps, CHART_GRID_COLOR, CHART_SURFACE, expenseCategoryColors } from '../../utils/chartColors'
+import { axisProps, vehicleTick, CHART_GRID_COLOR, CHART_SURFACE, expenseCategoryColors } from '../../utils/chartColors'
 import { formatMoney } from '../../utils/format'
 import { expenseCategoryLabels } from '../../utils/labels'
 
@@ -68,8 +68,8 @@ export function CostsReportView({ range }: { range: DateRange }) {
                   <ResponsiveContainer>
                     <BarChart data={report.items} margin={{ top: 8, right: 8, left: 8, bottom: 0 }}>
                       <CartesianGrid stroke={CHART_GRID_COLOR} vertical={false} />
-                      <XAxis dataKey="vehicle" {...axisProps} interval={0} angle={-15} textAnchor="end" height={60} />
-                      <YAxis {...axisProps} tickFormatter={(v: number) => `${Math.round(v / 1000)}k`} />
+                      <XAxis dataKey="vehicle" {...axisProps} interval={0} tickFormatter={vehicleTick} />
+                      <YAxis {...axisProps} tickFormatter={(v: number) => `${Math.round(v / 1000)} тис.`} />
                       <Tooltip cursor={{ fill: 'rgba(42, 120, 214, 0.06)' }} formatter={moneyTooltip} />
                       <Legend iconType="circle" wrapperStyle={{ fontSize: 12 }} />
                       {EXPENSE_CATEGORIES.map((category, index) => (
