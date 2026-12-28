@@ -63,7 +63,9 @@ function SettingsForm({ settings }: { settings: Settings }) {
 
   const handleSubmit = (event: FormEvent) => {
     event.preventDefault()
-    const body = Object.fromEntries(fields.map((f) => [f.name, Math.round(toNumber(values[f.name]))])) as unknown as Settings
+    const body = Object.fromEntries(
+      fields.map((f) => [f.name, Math.round(toNumber(values[f.name]))]),
+    ) as unknown as Settings
     save.mutate(body)
   }
 

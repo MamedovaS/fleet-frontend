@@ -3,7 +3,17 @@ import { useMemo, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { vehiclesApi } from '../../api/vehicles'
 import { expenseColumns, insuranceColumns, maintenanceColumns, tripColumns } from '../../columns'
-import { Card, DataTable, DetailItem, Details, KpiCard, PageHeader, QueryBoundary, StatusBadge, Tabs } from '../../components'
+import {
+  Card,
+  DataTable,
+  DetailItem,
+  Details,
+  KpiCard,
+  PageHeader,
+  QueryBoundary,
+  StatusBadge,
+  Tabs,
+} from '../../components'
 import { queryKeys } from '../../hooks/queryKeys'
 import type { VehicleHistory } from '../../types'
 import { formatDate, formatKm, formatMoney, formatNumber } from '../../utils/format'
@@ -42,9 +52,7 @@ function HistoryTabs({ history }: { history: VehicleHistory }) {
         <DataTable columns={maintenanceCols} rows={history.maintenance} getRowKey={(r) => r.id} />
       )}
       {tab === 'expenses' && <DataTable columns={expenseCols} rows={history.expenses} getRowKey={(r) => r.id} />}
-      {tab === 'insurance' && (
-        <DataTable columns={insuranceCols} rows={history.insurance} getRowKey={(r) => r.id} />
-      )}
+      {tab === 'insurance' && <DataTable columns={insuranceCols} rows={history.insurance} getRowKey={(r) => r.id} />}
     </Card>
   )
 }

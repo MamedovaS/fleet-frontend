@@ -2,12 +2,7 @@ import type { FormEvent } from 'react'
 import { FormActions, FormField, Input, Select, Textarea, type EntityFormProps } from '../components'
 import { fromValue, toNumber, toOptionalString, useForm } from '../hooks/useForm'
 import type { Vehicle, VehicleCreate } from '../types'
-import {
-  fuelTypeLabels,
-  technicalConditionLabels,
-  toOptions,
-  vehicleStatusLabels,
-} from '../utils/labels'
+import { fuelTypeLabels, technicalConditionLabels, toOptions, vehicleStatusLabels } from '../utils/labels'
 
 const MAX_YEAR = new Date().getFullYear() + 1
 
@@ -47,7 +42,13 @@ function toPayload(values: VehicleFormValues): VehicleCreate {
   }
 }
 
-export function VehicleForm({ initial, submitting, error, onSubmit, onCancel }: EntityFormProps<Vehicle, VehicleCreate>) {
+export function VehicleForm({
+  initial,
+  submitting,
+  error,
+  onSubmit,
+  onCancel,
+}: EntityFormProps<Vehicle, VehicleCreate>) {
   const { values, register } = useForm<VehicleFormValues>(toFormValues(initial))
 
   const handleSubmit = (event: FormEvent) => {

@@ -18,9 +18,7 @@ export function Button({
   type = 'button',
   ...rest
 }: ButtonProps) {
-  const classes = ['btn', `btn--${variant}`, size === 'sm' ? 'btn--sm' : '', className]
-    .filter(Boolean)
-    .join(' ')
+  const classes = ['btn', `btn--${variant}`, size === 'sm' ? 'btn--sm' : '', className].filter(Boolean).join(' ')
 
   return (
     <button type={type} className={classes} disabled={disabled || loading} {...rest}>

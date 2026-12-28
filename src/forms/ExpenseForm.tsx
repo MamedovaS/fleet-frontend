@@ -33,7 +33,13 @@ function toPayload(values: ExpenseFormValues): ExpenseCreate {
   }
 }
 
-export function ExpenseForm({ initial, submitting, error, onSubmit, onCancel }: EntityFormProps<Expense, ExpenseCreate>) {
+export function ExpenseForm({
+  initial,
+  submitting,
+  error,
+  onSubmit,
+  onCancel,
+}: EntityFormProps<Expense, ExpenseCreate>) {
   const { values, register } = useForm<ExpenseFormValues>(toFormValues(initial))
   const vehicles = useVehicleOptions()
   const isFuel = values.category === 'fuel'

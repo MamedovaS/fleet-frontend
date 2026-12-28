@@ -2,16 +2,7 @@ import { useQuery } from '@tanstack/react-query'
 import { Link, useNavigate } from 'react-router-dom'
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { dashboardApi } from '../api/dashboard'
-import {
-  Button,
-  Card,
-  DataTable,
-  KpiCard,
-  PageHeader,
-  QueryBoundary,
-  StatusBadge,
-  type Column,
-} from '../components'
+import { Button, Card, DataTable, KpiCard, PageHeader, QueryBoundary, StatusBadge, type Column } from '../components'
 import { queryKeys } from '../hooks/queryKeys'
 import { VEHICLE_STATUSES, type Dashboard, type MaintenanceRecord } from '../types'
 import { CHART_AXIS_COLOR, CHART_GRID_COLOR, vehicleStatusColors } from '../utils/chartColors'
@@ -47,7 +38,12 @@ function VehiclesByStatusChart({ data }: { data: Dashboard['vehicles_by_status']
         <BarChart data={rows} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
           <CartesianGrid stroke={CHART_GRID_COLOR} vertical={false} />
           <XAxis dataKey="label" tick={{ fill: CHART_AXIS_COLOR, fontSize: 12 }} axisLine={false} tickLine={false} />
-          <YAxis allowDecimals={false} tick={{ fill: CHART_AXIS_COLOR, fontSize: 12 }} axisLine={false} tickLine={false} />
+          <YAxis
+            allowDecimals={false}
+            tick={{ fill: CHART_AXIS_COLOR, fontSize: 12 }}
+            axisLine={false}
+            tickLine={false}
+          />
           <Tooltip cursor={{ fill: 'rgba(42, 120, 214, 0.06)' }} formatter={(value) => [value, 'Автомобілів']} />
           <Bar dataKey="count" radius={[4, 4, 0, 0]} maxBarSize={56}>
             {rows.map((row) => (

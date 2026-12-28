@@ -74,7 +74,11 @@ export function NotificationsPage() {
             <Button variant="secondary" onClick={runCheck} loading={check.isPending}>
               Перевірити зараз
             </Button>
-            <Button onClick={() => markAllRead.mutate(undefined)} disabled={unreadCount === 0} loading={markAllRead.isPending}>
+            <Button
+              onClick={() => markAllRead.mutate(undefined)}
+              disabled={unreadCount === 0}
+              loading={markAllRead.isPending}
+            >
               Позначити всі прочитаними
             </Button>
           </>

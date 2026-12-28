@@ -42,8 +42,7 @@ export function useForm<T extends Record<string, string | boolean>>(initialValue
 
 export const toNumber = (value: string): number => Number(value.replace(',', '.'))
 
-export const toOptionalNumber = (value: string): number | null =>
-  value.trim() === '' ? null : toNumber(value)
+export const toOptionalNumber = (value: string): number | null => (value.trim() === '' ? null : toNumber(value))
 
 export const toOptionalString = (value: string): string | null => (value.trim() === '' ? null : value.trim())
 

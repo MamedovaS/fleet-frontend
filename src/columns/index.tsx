@@ -53,7 +53,11 @@ export function tripColumns({ withVehicle = true }: ColumnOptions = {}): Column<
       render: (t) => (
         <div>
           {t.route_from} → {t.route_to}
-          {t.purpose && <div className="text-muted" style={{ fontSize: 12 }}>{t.purpose}</div>}
+          {t.purpose && (
+            <div className="text-muted" style={{ fontSize: 12 }}>
+              {t.purpose}
+            </div>
+          )}
         </div>
       ),
     },
@@ -100,7 +104,11 @@ export function maintenanceColumns({ withVehicle = true }: ColumnOptions = {}): 
       render: (m) => (
         <div>
           {maintenanceTypeLabels[m.type]}
-          {m.description && <div className="text-muted" style={{ fontSize: 12 }}>{m.description}</div>}
+          {m.description && (
+            <div className="text-muted" style={{ fontSize: 12 }}>
+              {m.description}
+            </div>
+          )}
         </div>
       ),
     },
@@ -143,7 +151,11 @@ export function expenseColumns({ withVehicle = true }: ColumnOptions = {}): Colu
 export function insuranceColumns({ withVehicle = true }: ColumnOptions = {}): Column<InsurancePolicy>[] {
   const columns: Column<InsurancePolicy>[] = [
     { key: 'number', header: 'Номер поліса', render: (p) => <strong>{p.policy_number}</strong> },
-    { key: 'type', header: 'Тип', render: (p) => <Badge tone="info">{policyTypeLabels[p.policy_type] ?? p.policy_type}</Badge> },
+    {
+      key: 'type',
+      header: 'Тип',
+      render: (p) => <Badge tone="info">{policyTypeLabels[p.policy_type] ?? p.policy_type}</Badge>,
+    },
     { key: 'provider', header: 'Страховик', render: (p) => p.provider },
   ]
   if (withVehicle) columns.push(vehicleColumn<InsurancePolicy>())

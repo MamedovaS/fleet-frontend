@@ -1,9 +1,4 @@
-import type {
-  InputHTMLAttributes,
-  ReactNode,
-  SelectHTMLAttributes,
-  TextareaHTMLAttributes,
-} from 'react'
+import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
 
 interface FormFieldProps {
   label: string
@@ -47,12 +42,7 @@ interface SelectProps<V extends string | number> extends SelectHTMLAttributes<HT
   placeholder?: string
 }
 
-export function Select<V extends string | number>({
-  options,
-  placeholder,
-  className = '',
-  ...props
-}: SelectProps<V>) {
+export function Select<V extends string | number>({ options, placeholder, className = '', ...props }: SelectProps<V>) {
   return (
     <select className={`select ${className}`} {...props}>
       {placeholder !== undefined && <option value="">{placeholder}</option>}

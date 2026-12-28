@@ -84,42 +84,46 @@ export function ResourcePage<T extends Identifiable, TCreate, TUpdate, TFilters>
   const allColumns: Column<T>[] = !hasActions
     ? columns
     : [
-      ...columns,
-      {
-        key: '__actions',
-        header: '',
-        className: 'text-right nowrap',
-        render: (item) => (
-          <div className="row" style={{ justifyContent: 'flex-end', flexWrap: 'nowrap' }} onClick={(e) => e.stopPropagation()}>
-            {rowActions?.(item)}
-            {canEdit && (
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => {
-                  update.reset()
-                  modal.openEdit(item)
-                }}
-              >
-                Редагувати
-              </Button>
-            )}
-            {canRemove && (
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  remove.reset()
-                  pendingDelete.open(item)
-                }}
-              >
-                Видалити
-              </Button>
-            )}
-          </div>
-        ),
-      },
-    ]
+        ...columns,
+        {
+          key: '__actions',
+          header: '',
+          className: 'text-right nowrap',
+          render: (item) => (
+            <div
+              className="row"
+              style={{ justifyContent: 'flex-end', flexWrap: 'nowrap' }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              {rowActions?.(item)}
+              {canEdit && (
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    update.reset()
+                    modal.openEdit(item)
+                  }}
+                >
+                  Редагувати
+                </Button>
+              )}
+              {canRemove && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    remove.reset()
+                    pendingDelete.open(item)
+                  }}
+                >
+                  Видалити
+                </Button>
+              )}
+            </div>
+          ),
+        },
+      ]
 
   const activeMutation = modal.isEdit ? update : create
 

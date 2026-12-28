@@ -1,4 +1,6 @@
+import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
+import { Loader } from '../components'
 import { Header } from './Header'
 import { Sidebar } from './Sidebar'
 
@@ -9,7 +11,9 @@ export function AppLayout() {
       <div className="main">
         <Header />
         <main className="content">
-          <Outlet />
+          <Suspense fallback={<Loader />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>

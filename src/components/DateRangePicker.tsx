@@ -8,12 +8,7 @@ interface DateRangePickerProps {
   toLabel?: string
 }
 
-export function DateRangePicker({
-  value,
-  onChange,
-  fromLabel = 'Дата з',
-  toLabel = 'Дата по',
-}: DateRangePickerProps) {
+export function DateRangePicker({ value, onChange, fromLabel = 'Дата з', toLabel = 'Дата по' }: DateRangePickerProps) {
   return (
     <>
       <FormField label={fromLabel}>
