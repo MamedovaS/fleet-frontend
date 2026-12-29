@@ -45,7 +45,7 @@ export function ReportsPage() {
             </Button>
             <div className="toolbar__spacer" />
             <Button variant="secondary" onClick={handleExport} loading={exporting}>
-              ⬇ Експорт CSV
+              Експорт CSV
             </Button>
           </div>
         </Card>

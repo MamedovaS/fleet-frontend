@@ -13,7 +13,7 @@ export const vehicleStatusColors: Record<VehicleStatus, string> = {
   available: '#1baf7a',
   in_trip: '#2a78d6',
   maintenance: '#eda100',
-  decommissioned: '#94a3b8',
+  decommissioned: '#a8a8a2',
 }
 
 export const expenseCategoryColors: Record<ExpenseCategory, string> = {
@@ -26,8 +26,8 @@ export const expenseCategoryColors: Record<ExpenseCategory, string> = {
 
 /** Surface colour used for the 2px gap between adjacent/stacked marks. */
 export const CHART_SURFACE = '#ffffff'
-export const CHART_GRID_COLOR = '#e3e8ef'
-export const CHART_AXIS_COLOR = '#64748b'
+export const CHART_GRID_COLOR = '#e0e0dc'
+export const CHART_AXIS_COLOR = '#6b6b66'
 
 export const axisProps = {
   tick: { fill: CHART_AXIS_COLOR, fontSize: 12 },

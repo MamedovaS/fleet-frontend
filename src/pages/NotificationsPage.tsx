@@ -100,7 +100,7 @@ export function NotificationsPage() {
             <ErrorState error={list.error} />
           </div>
         ) : !list.data?.length ? (
-          <EmptyState>{filter === 'unread' ? 'Непрочитаних сповіщень немає 🎉' : 'Сповіщень ще немає'}</EmptyState>
+          <EmptyState>{filter === 'unread' ? 'Непрочитаних сповіщень немає' : 'Сповіщень ще немає'}</EmptyState>
         ) : (
           <ul className="notification-list">
             {list.data.map((notification) => (
